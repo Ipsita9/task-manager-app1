@@ -8,13 +8,17 @@ html {
   width:100%;
   height:100%;
   justify-content: center;
-  align-item:center;
+  align-items:center;
 }
 .buttom{
   height:40px;
   width:40px;
   border-radius:50%;
   margin:10px;
-  curser:pointer;
-  
+  cursor:pointer;
+  border: 2px solid #333;
 }
+#red { background-color: red; }
+#blue { background-color: blue; }
+#green { background-color: green; }
+#yellow { background-color: yellow; }
