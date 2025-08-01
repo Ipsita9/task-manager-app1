@@ -22,3 +22,28 @@ html {
 #blue { background-color: blue; }
 #green { background-color: green; }
 #yellow { background-color: yellow; }
+.container{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  height:100%;
+  width:500px;
+  border:2px solid black;
+}
+label{
+  font-size:1.3rem;
+  margin-top: 20px;
+  /* margin:70px; */
+  padding-top:40px;
+  font-weight:bold;
+  /* line-height: 10px; */
+}
+button{
+  margin:10px;
+  padding:10px;
+  font-size:1.3rem;
+  font-weight:bold;
+  border-radius:5px;
+  cursor:pointer;
+  border:2px solid black;
+}
