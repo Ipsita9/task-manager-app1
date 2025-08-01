@@ -45,8 +45,8 @@ form.addEventListener('submit', function(e){
     }
   }
 })
- const time=document.querySelector('#time')
+ const time = document.querySelector('#time')
 setInterval(function(){
-  const date=new Date()
- document.innerHTML= date.toLocaleTimeString()
-},1000);
+  const date = new Date()
+  time.innerHTML = date.toLocaleTimeString()
+}, 1000);
