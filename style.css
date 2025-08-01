@@ -66,25 +66,31 @@ button {
 }
 
 .clock {
-  dispaly: flex;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100%;
   width: 100%;
+  margin-top: 50px;
 }
 
 .clock h1 {
   text-align: center;
   font-size: 2rem;
   font-weight: bold;
+  margin-bottom: 20px;
 }
 
 #time {
+  display: flex;
+  justify-content: center;
   align-items: center;
-  width: 80px;;
-  height: 20px;
+  width: 200px;
+  height: 60px;
   border: 2px solid black;
   border-radius: 30px;
   background-color: yellow;
-
+  font-size: 1.5rem;
+  font-weight: bold;
 }
