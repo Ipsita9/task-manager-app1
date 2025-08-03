@@ -50,3 +50,96 @@ setInterval(function(){
   const date = new Date()
   time.innerHTML = date.toLocaleTimeString()
 }, 1000);
+
+const Randomnumber=parseInt(Math.random()* 100 +1);
+const submit= document.querySelector('#submit');
+const guessField= document.querySelector('#guessField');
+const guessSlot= document.querySelector('.guesses');
+const remaining= document.querySelector('.lastResult');
+const LoworHi= document.querySelector('.LoworHi');
+const startOver=document.querySelector('.resultParas');
+ const p=document.createElement('p');
+ let preguess=[];
+let guessCount=1;
+let playGame=true;
+ if(playGame){
+   submit.addEventListener(function(e){
+     e.preventDefault();
+     const guess=parseInt(guessField.value);
+     console.log("guess")
+     validateGuess(guess);
+     
+   })
+ }
+function validateGuess(guess){
+  if(isNaN(guess)){
+    alert("please enter a valid number");
+  }else if(guess <1){
+    alert("please enter a number more than 1");
+  }else if(guess > 100){
+    alert("please enter a number less than 100");
+  }else{
+    preguess.push(guess;)
+    if(guessCount===11){
+      displayGuess(guess);
+      displayMessage(`Game over. Random number was ${Randomnumber}`);
+      endGame();
+    }else{
+      displayGuess(guess);
+      cheackGuess(guess);
+      
+      
+    }
+  }
+}
+function cheackGuess(guess){
+  if(guess===Randomnumber){
+    displayMessage('you guessed it write')
+    endGame();
+  }else if(guess <Randomnumber)
+  {
+    displayMessage('number is too low')
+  }else if(guess > Randomnumber){
+    displayMessage('number is too hight')
+  }
+}
+function displayGuess(guess){
+  userInput.value=''
+  guessSlot.innerHTML += '$(guess)  ';
+  numGuess++;
+  remaining.innerHtml='${11-numGuess}';
+  
+  
+}
+function displayMessage(message){
+  LoworHi.innerHtml='<h1>${message}</h1>'
+  
+  
+}
+function endGame(){
+  userInput.value='';
+  userInput.setAttribute('disabled' ,'');
+  p.classList.add('button');
+  p.innerHTML='<h2 id="newGame">Start new Game</h2>';
+  startOver.appendChild(p);
+  playGame=false;
+  newGame();
+  
+  
+}
+function newGame(){
+  const newGameButton=document.querySelector('#newGame');
+  newGameButton.addEventListener('click',function(e){
+    Randomnumber=parseInt(Math.random()*100+1);
+    preguess=[];
+    numGuess=1;
+    guessSlot.innerHTML='';
+    remaining.innerHTML='${11-numGuess}';
+    userInput.removeAttribute('disabled');
+    startOver.removeChild(p);
+    playGame=true;
+  })
+}
+  
+
+
